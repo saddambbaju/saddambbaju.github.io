@@ -80,7 +80,21 @@ const spy = new IntersectionObserver(entries => {
     navLinks.forEach(a => a.classList.toggle('is-active', a.getAttribute('href') === id));
   });
 }, { rootMargin: '-45% 0px -50% 0px' });
-['top', 'programs', 'about', 'highlights', 'book'].forEach(id => {
+['top', 'programs', 'visual-cv', 'about', 'highlights', 'book'].forEach(id => {
   const el = document.getElementById(id === 'top' ? 'top' : id);
   if (el) spy.observe(id === 'top' ? document.querySelector('.hero') : el);
 });
+
+// Visual CV: load the Google Drive player only when someone presses play
+const vcvPlayer = document.getElementById('vcvPlayer');
+const playCv = () => {
+  if (!vcvPlayer.querySelector('iframe')) {
+    const frame = document.createElement('iframe');
+    frame.src = vcvPlayer.dataset.src;
+    frame.title = 'Visual Trainer CV — Md Saddam Hossain Khan';
+    frame.allow = 'autoplay; fullscreen';
+    frame.allowFullscreen = true;
+    vcvPlayer.querySelector('.vcv__cover').replaceWith(frame);
+  }
+};
+document.querySelectorAll('[data-play-cv]').forEach(el => el.addEventListener('click', playCv));
