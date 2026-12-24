@@ -109,6 +109,14 @@ p { margin: 0 0 1em; }
 .solution__body { padding: 30px 24px 26px; display: flex; flex-direction: column; align-items: flex-start; flex: 1; }
 .solution__body h3 { padding-right: 50px; }
 .solution__body p { color: var(--muted); font-size: .88rem; flex: 1; }
+@media (min-width: 761px) {
+  .solution--wide { grid-column: 1 / -1; flex-direction: row; }
+  .solution--wide .solution__img { flex: 0 0 42%; height: auto; min-height: 270px; }
+  .solution--wide .solution__img img { position: absolute; inset: 0; }
+  .solution--wide .solution__badge { right: -28px; bottom: 26px; }
+  .solution--wide .solution__body { padding: 34px 34px 34px 56px; justify-content: center; }
+  .solution--wide .solution__body p { flex: 0 1 auto; font-size: .94rem; }
+}
 
 /* About */
 .about { display: grid; grid-template-columns: .8fr 1.2fr; gap: 70px; align-items: center; }
